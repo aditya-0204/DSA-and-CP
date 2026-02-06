@@ -9,13 +9,13 @@ int main(){
     cin>>t;
     // checking the ith bit
     int a = 1<<t;
-    // int b = n & a;
-    // if(b>0){
-    //     cout<<"YES"<<endl;
-    // }
-    // else {
-    //     cout<<"NO"<<endl;
-    // }
+    int b = n & a;
+    if(b>0){
+        cout<<"YES"<<endl;
+    }
+    else {
+        cout<<"NO"<<endl;
+    }
 
 
     // //set the ith bit 
@@ -27,8 +27,8 @@ int main(){
 
 
     //clear the ith bit
-    cout<<"ON clearing the ith bit:-";
-    cout<<(n&(~a))<<endl;
+    // cout<<"ON clearing the ith bit:-";
+    // cout<<(n&(~a))<<endl;
     return 0;
 
 }

@@ -1,5 +1,8 @@
 #include<bits/stdc++.h>
 using namespace std;
+
+// a substring which is longest and also a palindrome
+
     int cal(string s,string t,vector<vector<int>>&dp){
         int n  = s.size();
         for(int i =1;i<=n;i++){
@@ -28,6 +31,7 @@ using namespace std;
                 j--;
             }
         }
+        cout<<lcs<<endl;
         return dp[n][n];
     }
     int main() {

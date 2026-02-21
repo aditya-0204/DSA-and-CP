@@ -1,5 +1,5 @@
-class Solution {
-public:
+#include<bits/stdc++.h>
+using namespace std;
     int maxProfit(int k, vector<int>& prices) {
         vector<vector<vector<int>>>dp(prices.size()+1,vector<vector<int>>(2,vector<int>(k+1,0)));
         for(int ind = prices.size()-1;ind>=0;ind--){
@@ -17,4 +17,8 @@ public:
         }
         return dp[0][1][k];
     }
-};
+
+    int main(){
+        vector<int> prices = {3,2,1,5,3,6};
+        cout<<maxProfit(3,prices);
+    }

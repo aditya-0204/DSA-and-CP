@@ -13,10 +13,13 @@ int cal(vector<int> &nums, vector<int> &dp, int i)
 }
 int main()
 {
-    vector<int>nums ={2,2,3,3,3,4};
-    int maxi = *max_element(nums.begin(), nums.end());
-    vector<int> dp(maxi + 1, -1);
-    vector<int> temp(maxi + 1, 0);
+    vector<int>nums ={2,2,3,3,3,4}; 
+    int maxi = *max_element(nums.begin(), nums.end()); // way to find the max value of the element 
+    // without traversal or for loop
+
+    vector<int> dp(maxi + 1, -1); 
+    vector<int> temp(maxi + 1, 0); // creating a temp vector which will hold the values which are present
+    // in the given array 
     for (int x : nums)
     {
         temp[x] += x;

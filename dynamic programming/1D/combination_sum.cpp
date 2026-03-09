@@ -8,7 +8,9 @@ int cal(vector<int>&nums,int target, vector<int>&dp){
         }
         return dp[target] = pick;
     }
-    int combinationSum4(vector<int>& nums, int target) {
+    int main() {
+        nums = {1,2,3};
+        int target = 4;
         int n = nums.size();
         vector<int>dp(target+1,-1);
         return cal(nums,target,dp);

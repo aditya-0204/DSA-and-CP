@@ -42,7 +42,15 @@ int main(){
     // cout<<memo(0,-1,arr,dp);
 
     //one another method
+    vector<int>dp2(arr.size(),1);
+    for(int i = 0;i<arr.size();i++){
+        for(int prev = 0;prev<i;prev++){
+            if(arr[prev]<arr[i]){
+                dp2[i]=  max(1+dp2[prev],dp2[i]);
+            }
+        }
+    }
+    cout<<*max_element(dp2.begin(),dp2.end());
 
-    
     return 0;
 }

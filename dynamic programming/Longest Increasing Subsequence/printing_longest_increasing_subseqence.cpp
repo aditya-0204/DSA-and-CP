@@ -25,7 +25,7 @@ int main()
 
     vector<int>lis;
     lis.push_back(arr[last_ind]); // we are pushing that maximum value because we are accessing the values from the last
-    while(hash[last_ind]!=last_ind){ // at the last both will get same that's why we are checking this condition 
+    while(hash[last_ind]!=last_ind){ // at the end both will get same that's why we are checking this condition 
         last_ind= hash[last_ind];
         lis.push_back(arr[last_ind]);
     } 

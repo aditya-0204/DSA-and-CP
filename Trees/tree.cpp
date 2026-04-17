@@ -13,7 +13,7 @@ class Node{
         }
 };
 static int idx = -1;
-Node* buildTree(vector<int>preorder){
+Node* buildTree(vector<int>&preorder){
     idx++;
     if(preorder[idx]==-1) return NULL;
  
@@ -23,12 +23,20 @@ Node* buildTree(vector<int>preorder){
     root->right = buildTree(preorder);// for right child
     return root;
 }
+// void printPreorder(Node* root){
+//     if(root == NULL){
+//         return;
+//     }
 
-
+//     cout << root->data << " ";
+//     printPreorder(root->left);
+//     printPreorder(root->right);
+// }
 
 int main(){
     vector<int> preorder = {1,2,-1,-1,3,4,-1,-1,5,-1,-1};
     Node* root = buildTree(preorder);
-    cout<<root->data<<endl;
+    printPreorder(root);
+    cout << endl;
     return 0;
 }

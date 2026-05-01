@@ -1,0 +1,191 @@
+%-------------------------
+% Resume in Latex - Aditya Kumawat
+% Based off of: https://github.com/sb2nov/resume
+%------------------------
+
+\documentclass[letterpaper,12pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\setlist[itemize]{label=\textnormal{-}}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome}
+\usepackage{newtxtext} % <-- Ensures consistent font for all numbers
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-11pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-3pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-3pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=0pt, topsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, topsep=0pt]} 
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\begin{document}
+%----------HEADING----------
+\begin{center}
+    \textbf{\LARGE \scshape ADITYA KUMAWAT} \\ \vspace{3pt}
+    \small +91 96804 09006 $|$
+    \href{mailto:adityakumawat2003@gmail.com}{adityakumawat2003@gmail.com} $|$
+    \href{https://www.linkedin.com/in/0204-aditya/}{linkedin.com/0204-aditya} $|$
+    \href{https://github.com/aditya-0204}{github.com/aditya-0204} $|$
+    \href{https://aditya-0204.github.io/Portfolio/}{Portfolio}
+\end{center}
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Vellore Institute of Technology, Chennai}{Chennai, Tamil Nadu}
+      {Bachelor of Technology in Computer Science - CGPA: 8.33 (5 semesters)}{2023 - 2027}
+  \resumeSubHeadingListEnd
+\section{Experience}
+
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Software Developer Intern }\href{https://drive.google.com/file/d/1eCuxpjbxIYXobMo5yq_RH-hfd3OvHg7L/view?usp=sharing}{(Certificate)} $|$ \emph{ECOFLECT ENTERPRISES PVT.LTD.}}{Nov 2025 - Dec 2025}
+    
+   \resumeItemListStart
+    
+\resumeItem{Migrated a bloated CMS based frontend to a custom coded architecture, streamlining the Critical Rendering Path.}
+    \resumeItem{Delivered high performance, secure authentication interfaces, replacing legacy plugin dependencies to reduce client side execution overhead.}
+\resumeItem{Reduced homepage network requests from \textbf{48 to 14} \textbf{(~71\% reduction)} and improved full page load time from \textbf{2.01\,s to 1.17\,s (~42\% faster)}, as measured using Chrome DevTools.}
+
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{SkillSwap} $|$
+\href{https://skillbarter-three.vercel.app/}{(Live Demo)} $|$
+\href{https://github.com/aditya-0204/Skillbarter}{(GitHub)} $|$
+\emph{React, Tailwind CSS, Firebase, Node.js, Express.js}
+}
+{Aug -- Oct 2025}
+
+\resumeItemListStart
+  \resumeItem{Created a platform enabling students to exchange skills with \textbf{0 monetary transactions} and real time swap lifecycle system including request creation, acceptance/rejection, confirmed sessions, and complete swap history.}
+  \resumeItem{Added a \textbf{5 star peer review rating system} to improve credibility and collaboration quality.}
+ \resumeItem{Enabled skill discovery through faceted search, personalized profile management, and skill publishing/deletion workflows, \textbf{reducing average search time by 40\%} and increasing user engagement by \textbf{15\%}.}
+  \resumeItem{Integrated a \textbf{real time chat system} for active sessions with support for \textbf{text messaging, file sharing, image/PDF preview, and audio message} uploads.}
+\resumeItemListEnd
+
+\vspace{3pt}
+\resumeProjectHeading
+{\textbf{{SmartDoc}} $|$
+\href{https://docsmart2025.vercel.app/}{(Live Demo)} $|$
+\href{https://github.com/aditya-0204/smartdoc}{(GitHub)} $|$
+\emph{AWS (Lambda, DynamoDB, CloudWatch, Secrets Manager)} 
+} 
+{Aug -- Sep 2025}
+
+\resumeItemListStart
+  \resumeItem{Deployed a cloud-based system to \textbf{automatically trigger expiry reminders}, tested with \textbf{15+ official documents}.}
+  \resumeItem{Designed \textbf{3 modular AWS Lambda functions} (Node.js runtime) for document addition, notification delivery, and expiry reminders.}
+  \resumeItem{Configured \textbf{AWS EventBridge} cron rules at \textbf{30, 15, 7, 3, and 1 days} before expiry.}
+  \resumeItem{Delivered \textbf{70+ expiry alerts} using \textbf{SendGrid} with NodeMailer, and integrated \textbf{Google OAuth 2.0} for secure identity and access management.}
+  \resumeItem{Stored document metadata (\textbf{type, number, expiry date}) in \textbf{DynamoDB}, securely integrating with \textbf{AWS Secrets Manager} for email credentials.}
+  
+\resumeItemListEnd
+
+\vspace{3pt}
+\resumeProjectHeading
+{{\textbf{FlowShield} $|$
+\href{https://github.com/aditya-0204/FlowShield}{(GitHub)}
+$|$
+\emph{C++20 (OpenSSL, LodePNG), Node.js, Express, React, Tailwind}}
+}
+{Feb -- Mar 2026}
+
+\resumeItemListStart
+  \resumeItem{Architected a covert multi-hop communication system using \textbf{3-layer onion encryption (AES-256-GCM)} combined with \textbf{LSB PNG steganography} to conceal both payload and transmission patterns.}
+  \resumeItem{Orchestrated a \textbf{C++20 backend pipeline} for encryption, embedding/extraction, relay simulation, automated decryption, and message reconstruction.}
+  \resumeItem{Introduced \textbf{Traffic Flow Confidentiality (TFC)} with \textbf{constant-rate 1.5s heartbeat chaff generation} and assembled \textbf{Node.js/Express middleware} for session control, traffic monitoring, relay forwarding, receiver state management, JSONL logging, and a 6 stage routing pipeline with synchronized reveal gating.}
+  \resumeItem{Engineered a \textbf{filesystem-based message queue and logging system} to track traffic flow, chaff injection, and receiver outputs in real time.}
+\resumeItemListEnd
+
+
+
+\resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: C, C++, JavaScript, Java, Python} \\
+     \textbf{Frontend}{: React.js, Tailwind CSS, HTML5, CSS3, Three.js, Next.js} \hspace{8pt}
+     \textbf{Backend}{: Node.js, Express.js, REST APIs} \\
+     \textbf{Cloud \& Databases}{: MongoDB, Firestore, Firebase, SQL, AWS (API Gateway, S3)} \hspace{8pt}
+     \textbf{Core Concepts}{: Data Structures \& Algorithms, System Design, Object-Oriented Programming, Operating Systems} \\
+     \textbf{Tools \& Platforms}{: Git, GitHub, Linux, Docker }
+    }}
+ \end{itemize}
+
+%-----------EXTRACURRICULAR-----------
+%-----------EXTRACURRICULAR-----------
+\section{Extracurricular}
+\begin{itemize}[leftmargin=0.15in, itemsep=0pt, topsep=0pt]
+\small
+
+\item{Solved \textbf{400+ problems} across competitive programming platforms including 
+\textbf{\href{https://www.codechef.com/users/aditya0203}{CodeChef}}, 
+\textbf{\href{https://leetcode.com/u/error_2003/}{LeetCode}}, and 
+\textbf{\href{https://codeforces.com/profile/adityakumawat2003}{Codeforces}}.}
+
+\item{Secured \textbf{Rank 950 out of 25000+ participants} in \textbf{CodeChef Starters 234}.}
+
+\end{itemize}
+\vspace{-5pt}
+\end{document}

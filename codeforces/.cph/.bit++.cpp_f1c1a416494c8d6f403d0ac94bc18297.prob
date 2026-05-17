@@ -1,0 +1,1 @@
+{"name":"Local: bit++","url":"d:\\coding\\DSA\\codeforces\\bit++.cpp","tests":[{"id":1778998609443,"input":"1\n++X\n","output":"1\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\coding\\DSA\\codeforces\\bit++.cpp","group":"local","local":true}

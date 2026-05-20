@@ -8,5 +8,6 @@ int main(){
     int a,b;
     cin>>a>>b;
     int lcm = (a*b)/gcd(a,b);
+    cout<<gcd(a,b)<<endl;
     cout<<lcm<<endl;
 }

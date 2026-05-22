@@ -18,13 +18,24 @@ int main() {
 	// your code goes here
 	int n;
 	cin>>n;
+	
+	    vector<bool>prime(10e6+1,true);
+	    prime[0] = prime[1] = false;
+	    for(int i =2;i*i<=10e6;i++){
+	        if(prime[i]){
+	            for(int j = i*i;j<=10e6;j+=i){
+	                prime[j] = false;
+	            }
+	        }
+	    }
 	while(n--){
 	    long long a;
 	    cin>>a;
-	    if(countDivisors(a)!=3){
-	        cout<<"NO"<<endl;
+	    long long root = sqrt(a);
+	    if(root*root==a && prime[root]){
+	        cout<<"YES"<<endl;
 	    }
-	    else cout<<"YES"<<endl;
+	    else cout<<"NO"<<endl;
 	}
-
+ 
 }

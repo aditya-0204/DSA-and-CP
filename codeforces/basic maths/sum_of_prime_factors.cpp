@@ -12,6 +12,8 @@ int main(){
         }
     }
     int sum = 0;
+    prime_factors.push_back(n);
+    prime_factors.push_back(1);
     for(int i = 0;i<prime_factors.size();i++){
         sum+=prime_factors[i];
     }

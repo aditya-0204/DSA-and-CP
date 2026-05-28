@@ -8,7 +8,7 @@ int main() {
 	while(t--){
 	    int a,b;
 	    cin>>a>>b;
-	    if(gcd(a,b)==1) cout<<"Finite"<<endl;
+	    if(__gcd(a,b)==1) cout<<"Finite"<<endl;
 	    else cout<<"Infinite"<<endl;
 	}
 

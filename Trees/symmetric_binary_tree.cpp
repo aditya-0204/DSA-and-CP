@@ -32,6 +32,6 @@ int main() {
 	// your code goes here
 		vector<int>arr = {1,2,4,-1,-1,5,6,-1,-1,-1,3,-1,7,-1,-1};
 		Node* root= builtree(arr);
-		cout<<issymetric(root);
+		cout<<issymetric(root); 
 
 }

@@ -13,6 +13,17 @@ int main(){
     // approach 2 O(log n)
 
     int left = 1,right = arr.size()-2;
+    if(n==1){
+        cout<<arr[0]<<endl;
+    }
+    if(arr[0]!=arr[1]){
+        cout<<arr[0]<<endl;
+        return 0;
+    }
+    if(arr[n-1]!=arr[n]){
+        cout<<arr[n]<<endl;
+        return 0;
+    }
     if(arr[0]!=arr[1]){
         cout<<arr[0]<<endl;
         return 0;

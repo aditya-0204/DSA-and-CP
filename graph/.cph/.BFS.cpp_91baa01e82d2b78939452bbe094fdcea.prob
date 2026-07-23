@@ -1,0 +1,1 @@
+{"name":"Local: BFS","url":"d:\\coding\\DSA\\graph\\BFS.cpp","tests":[{"id":1784812397505,"input":"9 9\n1 2\n1 6\n2 3\n2 4\n6 7\n6 8\n4 5\n7 5","output":"1 2 6 3 4 7 8 5"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\coding\\DSA\\graph\\BFS.cpp","group":"local","local":true}

@@ -78,7 +78,4 @@ int main(){
         }
         cout<<time<<endl;
 
-
-
-
 }

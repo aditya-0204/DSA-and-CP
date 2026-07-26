@@ -51,7 +51,7 @@ int main(){
         vector<int>temp(m,0);
         for(int j = 0;j<m;j++){
             if(i==0&&j==0){
-                temp[i] = 1;
+                temp[j] = 1;
                 continue;
             }
             int left = 0;

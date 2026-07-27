@@ -1,73 +1,27 @@
 #include<bits/stdc++.h>
 using namespace std;
-class Graph{
-    int V;
-    list<int> *l; //  creating dynamic list of integerrs
-    public:
-        Graph(int V){
-            this->V = V;
-            l = new list<int> [V];
+void dfs_traversal(int start,vector<vector<int>>&adj,vector<bool>&visited){
+    visited[start] = true;
+    cout<<start<<" ";
+    for(int neigh :adj[start]){
+        if(!visited[neigh]){
+            dfs_traversal(neigh,adj,visited);
         }
-
-        void addEdge(int u ,int v){
-            l[u].push_back(v);
-            l[v].push_back(u);
-        }
-
-       void DFS(int u,vector<bool>&vis){
-        cout<<u<<" ";
-        vis[u] = true;
-        for(auto v :l[u]){
-            if(!vis[v]){
-                DFS(v,vis);
-            }
-        }
-       }
-       void DFS_helper(){
-        int src = 0;
-        vector<bool>vis(V,false);
-        DFS(src,vis);
-       }
-
-       bool DFS_cycle(int u, vector<bool>&vis , int parent){
-        vis[u] = true;
-        for(auto v:l[u]){
-            if(!vis[v]){
-                if(DFS_cycle(v,vis,u)){
-                    return true;
-                }
-            }
-            else if(v!=parent){
-                return true;
-            }
-        }
-        return false;
-       }
-
-       bool DFS_cycle_helper(){
-        vector<bool>vis(V,false);
-        for(int i = 0;i<V;i++){
-            if(!vis[i]){
-                if(DFS_cycle(i,vis,-1)){
-                    return true;
-                }
-            }
-        }
-        return false;
-
-       }
-
-};
-
+    }
+}
 int main(){
-    Graph g(5);
-    g.addEdge(0,1);
-    g.addEdge(1,2);
-    g.addEdge(1,3);
-    g.addEdge(2,4);
-    cout<<endl;
-    g.DFS_helper();
-    cout<<endl;
-    cout<<g.DFS_cycle_helper();
-    return 0;
+    int n ,m;
+    cin>>n>>m;
+    vector<vector<int>>adj(n+1);
+    for(int i = 0;i<m;i++){
+        int u,v;
+        cin>>u>>v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    int start;
+    cin>>start; 
+    vector<bool>visited(adj.size(),false);
+    dfs_traversal(start,adj,visited);
+    
 }

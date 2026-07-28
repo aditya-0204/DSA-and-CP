@@ -7,14 +7,13 @@ bool possible(int mid,vector<int>&arr,int maxistudents){
         if(arr[i]>mid) return false;
         if(pages+arr[i]>mid){
             allocatedstudents++;
-            pages+=arr[i];
+            pages=arr[i];
         }
         else{
             pages+=arr[i];
         }
     }
-    if(allocatedstudents>maxistudents) return false;
-    return true;
+    return(allocatedstudents<=maxistudents);
 }
 int main(){
     vector<int> arr = {12,34,67,90};

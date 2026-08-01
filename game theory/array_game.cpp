@@ -12,5 +12,7 @@ int main(){
     for(int i =0;i<n;i++){
         sum+=maxi-arr[i];
     }
-    (n%2==0)?cout<<"Player 2":cout<<"Player 1";
+    if(sum==0){cout<<"Draw"<<endl;}
+    if(sum&1)cout<<"Player 1"<<endl;
+    else cout<<"Player 2"<<endl;
 }

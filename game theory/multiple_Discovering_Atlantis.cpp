@@ -7,9 +7,9 @@ int main(){
     vector<int>grund(maxi+1,0);
     for(int i = 1;i<=maxi;i++){
         set<int>st;
-        if(i-x>=0)st.insert(grund[i-x]);
-        if(i-y>=0)st.insert(grund[i-y]);
-        if(i-z>=0)st.insert(grund[i-z]);
+        if(i-1>=0)st.insert(grund[i-1]);
+        if(i-2>=0)st.insert(grund[i-2]);
+        if(i-4>=0)st.insert(grund[i-4]);
         int g = 0;
         while(st.count(g)) g++;
         grund[i] = g;

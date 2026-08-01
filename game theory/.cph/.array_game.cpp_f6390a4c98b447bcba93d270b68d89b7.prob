@@ -1,0 +1,1 @@
+{"name":"Local: array_game","url":"d:\\coding\\DSA\\game theory\\array_game.cpp","tests":[{"id":1785576472109,"input":"6\n10 8 2 5 10 7","output":"Player 2"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\coding\\DSA\\game theory\\array_game.cpp","group":"local","local":true}

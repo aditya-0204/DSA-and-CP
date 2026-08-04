@@ -31,6 +31,14 @@ int main(){
     }
     vector<bool>visited(n+1,false);
     queue<pair<int,int>>q;
-    cout<<cycle_detection(1,adj,visited,q)<<"\n";
+    for(int i=1;i<=n;i++){
+        if(!visited[i]){
+            if(cycle_detection(i,adj,visited,q)){
+                cout<<"Cycle detected"<<endl;
+                return 0;
+            }
+        }
+    }
+    cout<<"No cycle detected"<<endl;
 
 }

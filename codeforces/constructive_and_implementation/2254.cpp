@@ -41,7 +41,7 @@ int main(){
         //         count++;
         //     }
         // }
-         vector<int>a(3);
+        vector<int>a(3);
         for(int i = 0;i<3;i++){
             cin>>a[i];
             
@@ -49,7 +49,7 @@ int main(){
         int count = 0;
         while(true){
             if(a[0]==a[1]|| a[1]==a[2] || a[2]==a[0]){
-                cout<<0<<endl;
+                cout<<count<<endl;
                 break;
             }
             int mini = 0;
@@ -66,7 +66,6 @@ int main(){
             a[maxi]--;
             count++;
         }
-        cout<<count<<endl;
 
     }
 }

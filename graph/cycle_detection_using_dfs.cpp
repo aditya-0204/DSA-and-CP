@@ -17,7 +17,7 @@ bool cycle(int start,vector<vector<int>>&adj,vector<bool>&visited,int parent){
 int main(){
     int n, m;
     cin >> n >> m;
-    vector<vector<int>> adj(n);
+    vector<vector<int>> adj(n+1);
     for(int i = 0; i < m; i++){
         int u, v;
         cin >> u >> v;
@@ -26,7 +26,7 @@ int main(){
     }
     vector<bool> visited(n, false);
     bool hasCycle = false;
-    for(int i = 0; i < n; i++){
+    for(int i = 1; i <= n; i++){
         if(!visited[i]){
             if(cycle(i, adj, visited, -1)){
                 hasCycle = true;

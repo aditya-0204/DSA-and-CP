@@ -1,0 +1,1 @@
+{"name":"Local: 1368A","url":"d:\\coding\\DSA\\codeforces\\greedy\\1368A.cpp","tests":[{"id":1786032093354,"input":"2\n1 2 3\n5 4 100\n","output":"2\n7\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\coding\\DSA\\codeforces\\greedy\\1368A.cpp","group":"local","local":true}

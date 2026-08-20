@@ -10,7 +10,7 @@ int main() {
 	    cin>>n;
 	    string s;
 	    cin>>s;
-	    vector<int>freq(26,0);
+	    vector<int>freq(26,	0);
 	    for(int i=0;i<n;i++){
 	        freq[tolower(s[i])-'a']++;
 	    }

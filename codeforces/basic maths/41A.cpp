@@ -1,0 +1,14 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+	string s;
+	cin>>s;
+	string t;
+	cin>>t;
+	reverse(t.begin(),t.end());
+	if(s==t)cout<<"YES"<<endl;
+	else cout<<"NO"<<endl;
+
+}

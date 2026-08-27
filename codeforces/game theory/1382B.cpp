@@ -19,7 +19,7 @@ int main() {
 				break;
 			}
 		}
-		if(ind==-1){
+		if(ind==-1){	
 			if(n%2){
 				cout<<"First"<<endl;
 			}

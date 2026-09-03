@@ -21,7 +21,7 @@ int main(){
         pq.pop();
         int node = it.second;
         int dis = it.first;
-        for(auto itr:adj[node]){
+        for(auto itr:adj[node]) {
             int adjnode = itr.first;
             int edw = itr.second;
             if(dis+edw<dist[adjnode]){

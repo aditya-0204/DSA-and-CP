@@ -1,5 +1,14 @@
 #include<bits/stdc++.h>
 using namespace std;
+// Given start, end, and an array arr of n numbers. At each step, the start is multiplied by any number in the array and then a mod operation with 100000 is done to get the new start.
+// Find the minimum steps in which the end can be achieved starting from the start. If it is not possible to reach the end, then return -1.
+// Example 1
+// Input: arr = [2, 5, 7], start = 3, end = 30
+// Output: 2
+// Explanation: 
+// Step 1: 3*2 = 6 % 100000 = 6 
+// Step 2: 6*5 = 30 % 100000 = 30
+// Therefore, in minimum 2 multiplications, we reach the end number which is treated as a destination node of a graph here.
 int main(){
     int start = 3, end = 30;
     int mod = 10000;

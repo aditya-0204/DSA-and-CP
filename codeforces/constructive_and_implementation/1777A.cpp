@@ -18,5 +18,4 @@ int main() {
 	    }
 	    cout<<total<<endl;
 	}
-
 }

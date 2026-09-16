@@ -1,96 +1,51 @@
 #include<bits/stdc++.h>
 using namespace std;
-class TreeNode
-{
-public:
-    int val;
-    TreeNode *left;
-    TreeNode *right;
-    TreeNode() : val(0), left(nullptr), right(nullptr) {}
-    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+struct Node{
+    int data;
+    Node* left,*right;
+
+    Node(int val){
+        data = val;
+        left = right = nullptr;
+    }
 };
-
-TreeNode *buildTree(const vector<int> &values)
-{
-    if (values.empty() || values[0] == -1)
-    {
-        return nullptr;
-    }
-
-    TreeNode *root = new TreeNode(values[0]);
-    queue<TreeNode *> q;
-    q.push(root);
-    int index = 1;
-
-    while (!q.empty() && index < values.size())
-    {
-        TreeNode *current = q.front();
-        q.pop();
-
-        if (index < values.size() && values[index] != -1)
-        {
-            current->left = new TreeNode(values[index]);
-            q.push(current->left);
-        }
-        index++;
-
-        if (index < values.size() && values[index] != -1)
-        {
-            current->right = new TreeNode(values[index]);
-            q.push(current->right);
-        }
-        index++;
-    }
-
+static int ind = -1;
+Node* buildtree(vector<int>& arr){
+    ind++;
+    if(arr[ind] == -1) return nullptr;
+    Node* root = new Node(arr[ind]);
+    root->left = buildtree(arr);
+    root->right = buildtree(arr);
     return root;
 }
+void levelOrder(Node* root){
+    if(root == nullptr) return;
+    queue<Node*> q;
+    q.push(root);
+    while(!q.empty()){
+        int size = q.size();
+        for(int i = 0; i < size; i++){
+            Node* curr = q.front();
+            q.pop();
+            cout << curr->data << " ";
+            if(curr->left)
+                q.push(curr->left);
 
-vector<vector<int>> levelOrder(TreeNode *root)
-{
-    queue<TreeNode *> Q;
-    vector<vector<int>> result;
-    if (root == nullptr)
-        return result;
-    Q.push(root);
-    while (!Q.empty())
-    {
-        int size = Q.size();
-        vector<int> level;
-        for (int i = 0; i < size; i++)
-        {
-            TreeNode *newroot = Q.front();
-            Q.pop();
-            if (newroot->left != nullptr)
-            {
-                Q.push(newroot->left);
-            }
-            if (newroot->right != nullptr)
-            {
-                Q.push(newroot->right);
-            }
-            level.push_back(newroot->val);
-        }
-        result.push_back(level);
-    }
-    return result;
-}
-
-int main()
-{
-    vector<int> values = {3, 9, 20, -1, -1, 15, 7};
-    TreeNode *root = buildTree(values);
-
-    vector<vector<int>> result = levelOrder(root);
-
-    for (const auto &level : result)
-    {
-        for (int value : level)
-        {
-            cout << value << " ";
+            if(curr->right)
+                q.push(curr->right);
         }
         cout << endl;
     }
-
+}
+int main(){
+    vector<int> arr = {
+        3,
+        9, -1, -1,
+        20,
+        15, -1, -1,
+        7, -1, -1
+    };
+    Node* root = buildtree(arr);
+    levelOrder(root);
     return 0;
 }

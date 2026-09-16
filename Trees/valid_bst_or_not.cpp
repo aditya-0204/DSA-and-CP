@@ -19,7 +19,7 @@ Node *buildtree(vector<int>&arr){
 }
 bool helper(Node*root,int min_val,int max_val){
     if(root==nullptr) return true;
-    if(root->data>=max_val || root->data < min_val);
+    if(root->data>=max_val || root->data < min_val) return false;
     return helper(root->left,min_val,root->data) && helper(root->right,root->data,max_val);
 }
 bool istreevalid(Node*root){

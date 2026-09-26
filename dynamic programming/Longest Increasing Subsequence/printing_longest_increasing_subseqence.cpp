@@ -13,7 +13,7 @@ int main()
         {
             if (arr[prev] < arr[i] && 1+dp2[prev] > dp2[i])
             {
-                dp2[i] = 1 + dp2[prev];
+                dp2[i] = 1 + dp2[prev];  
                 hash[i] = prev;
             }
         }
@@ -36,4 +36,4 @@ int main()
     cout<<endl;
     cout << *max_element(dp2.begin(), dp2.end());
     return 0;
-}
+}   

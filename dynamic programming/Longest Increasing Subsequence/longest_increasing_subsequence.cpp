@@ -23,7 +23,6 @@ int longest_increasing_sub(vector<int>&arr){
 
 int memo(int i,int prev ,vector<int>&arr,vector<vector<int>>&dp){
     int n = arr.size();
-
     if(i==n){
         return 0;
     }
@@ -36,12 +35,13 @@ int memo(int i,int prev ,vector<int>&arr,vector<vector<int>>&dp){
     return dp[i][prev] = max(pick,not_pick);
 
 }
+
 int main(){
     vector<int>arr = {10, 9, 2, 5, 3, 7, 101, 18};
     vector<vector<int>>dp(arr.size(),vector<int>(arr.size()+1,-1));
     // cout<<memo(0,-1,arr,dp);
 
-    //one another method
+    //tabulation
     vector<int>dp2(arr.size(),1);
     for(int i = 0;i<arr.size();i++){
         for(int prev = 0;prev<i;prev++){
@@ -51,6 +51,5 @@ int main(){
         }
     }
     cout<<*max_element(dp2.begin(),dp2.end());
-
     return 0;
 }

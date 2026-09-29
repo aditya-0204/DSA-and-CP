@@ -9,7 +9,7 @@ int main(){
     int u = original[i][0]-'a';
     int v = changed[i][0]-'a';
     int w = cost[i];
-    adj[u][v] = w;
+    adj[u][v] = min(w,adj[u][v]);
    }
    for(int i =0;i<26;i++){
     adj[i][i] = 0;

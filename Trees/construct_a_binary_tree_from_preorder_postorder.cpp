@@ -9,6 +9,7 @@ struct Node{
     }
 };
 Node* builtree(vector<int>&preorder,vector<int>&postorder,int &preindex,int postl,int postr){
+    if(postl>postr) return nullptr;
     Node* newNode = new Node(preorder[preindex]);
     preindex++;
     if(postl==postr) return newNode;
@@ -17,7 +18,6 @@ Node* builtree(vector<int>&preorder,vector<int>&postorder,int &preindex,int post
     while(postorder[k]!=leftchild){
         k++;
     }
-    int leftsize =k-postl+1;
     newNode->left = builtree(preorder,postorder,preindex,postl,k);
     newNode->right = builtree(preorder,postorder,preindex,k+1,postr-1);
     return newNode;

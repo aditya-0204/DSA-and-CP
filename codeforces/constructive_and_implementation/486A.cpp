@@ -11,6 +11,4 @@ int main() {
 	else{
 	    cout<<-(n+1)/2<<endl;
 	}
-	
-
 }

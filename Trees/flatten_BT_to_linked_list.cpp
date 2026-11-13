@@ -32,26 +32,43 @@ Node* buildtree(vector<int>&arr){
     }
     return  root;
 }
-void flatten(Node* root){
-    vector<int>ans;
+// void flatten(Node* root){
+//     vector<int>ans;
+//     if(!root) return;
+//     if(root->left){
+//         Node* x = root->right;
+//         root->right = root->left;
+//         root->left = nullptr;
+//         Node* temp = root->right;
+//         while(temp->right!=nullptr){
+//             temp = temp->right;
+//         }
+//         temp->right = x;
+//     } 
+//     flatten(root->right);
+//     return;
+// }
+void optimised(Node* root){
     if(!root) return;
-    if(root->left){
-        Node* x = root->right;
-        root->right = root->left;
-        root->left = nullptr;
-        Node* temp = root->right;
-        while(temp->right!=nullptr){
-            temp = temp->right;
+    Node* curr = root;
+    while(curr){
+        if(curr->left){
+            Node* temp = curr->left;
+            while(temp->right!=nullptr){
+                temp = temp->right;
+            }
+            temp->right = curr->right;
+            curr->right = curr->left;
+            curr->left =nullptr;
         }
-        temp->right = x;
-    } 
-    flatten(root->right);
-    return;
+        curr = curr->right;
+        
+    }
 }
 int main(){
     vector<int>arr = {1,2,5,3,4,-1,6};
     Node* root = buildtree(arr);
-    flatten(root);
+    optimised(root);
     Node* temp  = root;
     while(temp!=nullptr){
         cout<<temp->data<<" ";

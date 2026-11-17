@@ -6,6 +6,15 @@ public:
     int rollno;
     float gpa;
 };
+
+void print(Student s){
+    cout<<"Name: "<<s.name<<endl;
+    cout<<"Roll No: "<<s.rollno<<endl;
+    cout<<"GPA: "<<s.gpa<<endl;
+}
+void change(Student s1){  // if & is used then it will be pass by reference and change will be reflected 
+    s1.name = "Harshita Singh";
+}
 int main(){
     Student s1; // student is a data type and x is a variable of that data type
     s1.name = "Aditya Kumawat";
@@ -16,8 +25,7 @@ int main(){
     s2.name = "Ashwin Singh";
     s2.rollno = 1184;
     s2.gpa = 8.66;
-
-    cout<<"Name: "<<s1.name<<" Roll no: "<<s1.rollno<<" GPA: "<<s1.gpa<<endl;
-    cout<<"Name: "<<s2.name<<" Roll no: "<<s2.rollno<<" GPA: "<<s2.gpa<<endl;
-
+    print(s1);
+    change(s1); // pass by value 
+    print(s1);
 }

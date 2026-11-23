@@ -1,41 +1,32 @@
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     int t;
-    cin >> t;
-    while(t--) {
-        int n, c;
-        cin >> n >> c;
-        vector<int> arr(n);
-        for(int i = 0; i < n; i++) {
-            cin >> arr[i];
+    cin>>t;
+    while(t--){
+        int n,c;
+        cin>>n>>c;
+        vector<int>arr(n);
+        for(int i = 0;i<n;i++){
+            cin>>arr[i];
         }
-        vector<int> cost(n);
-        for(int i = 0; i < n; i++) {
-            cost[i] = (i + 1) + arr[i];
+        int count = 0;
+        vector<int>ans;
+        for(int i = 0;i<n;i++){
+            ans.push_back(arr[i]+i+1);
         }
-        int ans = 0;
-        for(int i = 0; i < n; i++) {
-            int first = cost[i];
-            vector<int> temp;
-            for(int j = 0; j < n; j++) {
-                if(j != i) {
-                    temp.push_back(cost[j]);
-                }
+        sort(ans.begin(),ans.end());
+        for(int i =0;i<ans.size();i++){
+            if(ans[i]<=c){
+                c-=ans[i];
+                count++;
             }
-            sort(temp.begin(), temp.end());
-            if(first <= c) {
-                int rem = c - first;
-                int count = 1;
-                for(int x : temp) {
-                    if(x <= rem) {
-                        rem -= x;
-                        count++;
-                    }
-                }
-                ans = max(ans, count);
+            else{
+                break;
             }
         }
-        cout << ans << endl;
+        cout<<count<<endl;
     }
+
 }

@@ -1,51 +1,68 @@
 #include<bits/stdc++.h>
 using namespace std;
 // recursion
-int recursion(int i,vector<vector<int>>&arr){
-    int take = 0;
-    int not_take = 0;
-    if(i>=arr.size()) return 0;
-    if(i<arr.size()){
-        take = arr[i][0]+ recursion(i+arr[i][1]+1,arr);
+long long recursion(long long n, long long k, long long target, long long curr_sum){
+    if(curr_sum>target){
+        return 0;
     }
-    if(i<arr.size()){
-        not_take = recursion(i+1,arr);
+    if(n==0){
+        if(curr_sum==target){
+            return 1;
+        }
+        else return 0;
     }
-    return max(take,not_take);
+    long  long sum = 0;
+    for(int i = 1;i<=k;i++){
+            sum+=recursion(n-1,k,target,i+curr_sum);
+    }
+    return sum;
 }
-int memoization(int i,vector<vector<int>>&arr,vector<int>&memo){
-    if(i>=arr.size()) return 0;
-    int take = 0;
-    int not_take = 0;
-    if(memo[i]!=-1)return memo[i];
-    if(i<arr.size()){
-        take = arr[i][0] + memoization(i+arr[i][1]+1,arr,memo);
+// memoization
+long long memoization(long long n, long long k, long long target,long long curr_sum,vector<vector<long long>>&memo){
+    if(curr_sum>target) return 0;
+    if(n==0){
+        if(curr_sum==target){
+            return 1;
+        }
+        else{
+            return 0;
+        }
     }
-    if(i<arr.size()){
-        not_take = memoization(i+1,arr,memo);
+    if(memo[n][curr_sum]!=-1){
+        return memo[n][curr_sum];
     }
-    memo[i] =  max(take,not_take);
-    return memo[i];
+    long long sum = 0;
+    for(int i = 1;i<=k;i++){
+        sum+=memoization(n-1,k,target,curr_sum+i,memo);
+    }
+    return memo[n][curr_sum] = sum;
+}
 
-}
-int tabulation(vector<vector<int>>&arr,vector<int>&tabu){
-    for(int i = arr.size()-1;i>=0;i--){
-        int take = arr[i][0];
-        int not_take = 0;
-        if(i+arr[i][1]+1<arr.size())take+= tabu[i + arr[i][1] +1];
-        not_take = tabu[i+1];
-        tabu[i] = max(take,not_take);
+// tabulation
+long long tabulation(long long n, long long k, long long target,vector<vector<long long>>&tabu){
+    // base case already handle if(curr_sum>target sum)
+    for(int i = 0;i<=target;i++){
+        if(i==target){
+            tabu[0][i] = 1;
+        }
     }
-    return tabu[0];
+    long long curr_sum = 0;
+    for(int i = 1;i<=n;i++){
+        for(int j = 0;j<=target;j++){
+            for(int a = 1;a<=k;a++){
+                tabu[i][j]+=tabu[i-1][j+a];
+            }
+        }
+    }
+    
+    return tabu[n][curr_sum];
 }
 int main(){
-    vector<vector<int>> arr = {{3,2},{4,3},{4,4},{2,5}};
-    int max_rec = recursion(0,arr);
-    vector<int>memo(arr.size(),-1);
-    cout<<"Recusion : "<<max_rec<<endl;
-    cout<<"Memoization: "<<memoization(0,arr,memo)<<endl;
-    vector<int>tabu(arr.size()+1,0);
-    cout<<"Tabulation: "<<tabulation(arr,tabu)<<endl;
-
-
+    int n = 2, k =6,target = 7;
+    long long sum = recursion(n,k,target,0);
+    cout<<sum<<endl;
+    vector<vector<long long>>memo(n+1,vector<long long>(target+1,-1));
+    cout<<memoization(n,k,target,0,memo)<<endl;
+    vector<vector<long long>>tabu(n+1,vector<long long>(target+1,0));
+    cout<<tabulation(n,k,target,tabu)<<endl;
 }

@@ -45,9 +45,9 @@ int main() {
 	    temp = "aaa";
 	    for(char ch='a';ch<='z' && cond;ch++){
 	        temp[0] = ch;
-	        for(char ch2='a';ch2<='z';ch2++){
+	        for(char ch2='a';ch2<='z' && cond;ch2++){
 	            temp[1] = ch2;
-	            for(char ch3 = 'ch';ch3<='z';ch3++){
+	            for(char ch3 = 'a';ch3<='z';ch3++){
 	                temp[2] = ch3;
 	                if(!st.count(temp)){
 	                    ans = temp;

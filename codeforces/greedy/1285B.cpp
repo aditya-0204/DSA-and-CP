@@ -19,8 +19,8 @@ int main() {
 	        sum = max(1LL*arr[i], 1LL*sum+arr[i]);
 	        max_sum = max(1LL*max_sum,1LL*sum);
 	    }
-	    max_sum = max(sum,max_sum);
 	    sum = arr[1];
+	    max_sum = max(sum,max_sum);
 	    for(int i = 2;i<n;i++){
 	        sum = max(1LL*arr[i],1LL*sum+arr[i]);
 	        max_sum = max(1LL*max_sum,1LL*sum);
